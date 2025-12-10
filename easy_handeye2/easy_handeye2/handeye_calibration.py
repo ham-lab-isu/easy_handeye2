@@ -16,13 +16,13 @@ def filepath_for_calibration(name) -> pathlib.Path:
 class HandeyeCalibrationParametersProvider:
     def __init__(self, node: Node):
         self.node = node
-        # declare and read parameters
-        self.node.declare_parameter('name', descriptor=ParameterDescriptor(type=ParameterType.PARAMETER_STRING))
-        self.node.declare_parameter('calibration_type', descriptor=ParameterDescriptor(type=ParameterType.PARAMETER_STRING))
-        self.node.declare_parameter('robot_base_frame', descriptor=ParameterDescriptor(type=ParameterType.PARAMETER_STRING))
-        self.node.declare_parameter('robot_effector_frame', descriptor=ParameterDescriptor(type=ParameterType.PARAMETER_STRING))
-        self.node.declare_parameter('tracking_base_frame', descriptor=ParameterDescriptor(type=ParameterType.PARAMETER_STRING))
-        self.node.declare_parameter('tracking_marker_frame', descriptor=ParameterDescriptor(type=ParameterType.PARAMETER_STRING))
+        # declare and read parameters with default values for ROS 2 Jazzy compatibility
+        self.node.declare_parameter('name', '', descriptor=ParameterDescriptor(type=ParameterType.PARAMETER_STRING))
+        self.node.declare_parameter('calibration_type', 'eye_in_hand', descriptor=ParameterDescriptor(type=ParameterType.PARAMETER_STRING))
+        self.node.declare_parameter('robot_base_frame', 'base_link', descriptor=ParameterDescriptor(type=ParameterType.PARAMETER_STRING))
+        self.node.declare_parameter('robot_effector_frame', 'ee_link', descriptor=ParameterDescriptor(type=ParameterType.PARAMETER_STRING))
+        self.node.declare_parameter('tracking_base_frame', 'tracking_origin', descriptor=ParameterDescriptor(type=ParameterType.PARAMETER_STRING))
+        self.node.declare_parameter('tracking_marker_frame', 'tracking_marker', descriptor=ParameterDescriptor(type=ParameterType.PARAMETER_STRING))
         self.node.declare_parameter('freehand_robot_movement', True)
 
     def read(self):
